@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mapa de seguridad vial de Barcelona · Seguridad vial BCN</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <a class="marca" href="index.html">Seguridad vial BCN</a>
+      <nav aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Mapa</a>
+        <a href="datos.html">Datos de 2025</a>
+        <a href="aviso.html">Avisar de un cruce</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="portada">
+      <section>
+        <h1>Mapa de seguridad vial de Barcelona</h1>
+        <p>¿En qué calles se concentran los accidentes registrados en 2025? Hemos situado en el mapa los registros de la Guàrdia Urbana para ver cómo se reparten por la ciudad.</p>
+        <a class="boton" href="datos.html">Consultar los datos de 2025</a>
+      </section>
+      <figure>
+        <img src="mapa-2025.png" width="960" height="840" alt="Mapa de Barcelona con los diez distritos. Muchos puntos se agrupan en la cuadrícula del Eixample y a lo largo de las vías principales.">
+        <figcaption><span class="punto"></span> Registros de 2025 · Límites de distrito</figcaption>
+      </figure>
+    </div>
+    <section class="lectura">
+      <h2>Cómo leer el mapa</h2>
+      <p>Los puntos indican dónde se anotaron accidentes. Varios registros pueden coincidir en el mismo sitio. Para saber si un cruce es más peligroso que otro también necesitaríamos saber cuánta gente pasa por cada uno.</p>
+      <p>Si conoces un cruce donde cuesta ver a los peatones, puedes <a href="aviso.html">describirlo en el formulario de prueba</a>.</p>
+      <p class="fuente">Elaboración propia con los <a href="https://opendata-ajuntament.barcelona.cat/data/es/dataset/accidents_causa_conductor_gu_bcn">registros de accidentes</a> y los <a href="https://opendata-ajuntament.barcelona.cat/data/es/dataset/20170706-districtes-barris">límites de distrito</a> de Open Data BCN (Ajuntament de Barcelona).</p>
+    </section>
+  </main>
+  <footer>Shengxuan Ling y Albert Navarro Bujardon · PAI · UAB</footer>
+</body>
+</html>

@@ -1,139 +1,31 @@
-# Anàlisi d'accidents de trànsit a Barcelona
+# Mapa de Seguridad Vial de Barcelona
 
-Projecte acadèmic de la segona part del Projecte Final de **Programació
-d'Aplicacions a Internet (PAI)**, curs 2026-2027, del Grau en Gestió de Ciutats
-Intel·ligents i Sostenibles de la Universitat Autònoma de Barcelona.
+Projecte final de Programació d’Aplicacions a Internet (MO88878), UAB, curs 2026–2027.
 
-L'aplicació de partida permet carregar dades obertes reals de l'Ajuntament de
-Barcelona i preparar-les en un array JavaScript. Quatre funcions estan
-intencionadament pendents perquè l'alumnat les desenvolupi.
+- Shengxuan Ling · NIU 1798439
+- Albert Navarro Bujardon · NIU 1796331
 
-## Objectius d'aprenentatge
+**GitHub:** [ShengxuanLing/pai-projecte-final-2026](https://github.com/ShengxuanLing/pai-projecte-final-2026)
 
-- Llegir i validar dades d'un fitxer CSV local.
-- Treballar amb arrays i objectes en JavaScript natiu.
-- Fer càlculs i generar contingut HTML dinàmicament.
-- Gestionar esdeveniments del DOM.
-- Aplicar criteris bàsics de maquetació web i accessibilitat.
-- Interpretar críticament dades urbanes obertes.
+**WordPress.com:** pendent de crear el lloc i afegir-hi l’URL pública.
 
-## Dades oficials
+## Com provar el projecte
 
-Les dades provenen del conjunt
-[Accidents gestionats per la Guàrdia Urbana. Causes de conductor](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/accidents_causa_conductor_gu_bcn)
-de l'Open Data BCN. Per a aquest curs cal descarregar el CSV corresponent a
-l'**any 2025**.
+Descarrega o clona el repositori i obre `lloc-manual/index.html` al navegador. Des del menú pots passar del mapa a les dades o al formulari. També pots obrir directament `index.html` (l’analitzador de classe). Totes dues entrades funcionen en local sense instal·lar res.
 
-1. Obre la pàgina del conjunt de dades.
-2. Localitza el recurs CSV de 2025.
-3. Descarrega'l al teu ordinador.
-4. Des de la pàgina web, selecciona'l amb el botó de càrrega.
+## Lliurament 2
 
-No cal posar el CSV al repositori ni publicar-lo a GitHub Pages. Consulta
-[dades/README.md](dades/README.md) per al detall de la descàrrega.
+| Part | Què funciona | Què queda pendent |
+| --- | --- | --- |
+| 1. Formulari | A [Avisar de un cruce](lloc-manual/aviso.html) es poden indicar les dues vies i descriure el problema. El formulari valida el nom amb inicial majúscula, la franja d’edat, el codi postal, el correu, la contrasenya, la confirmació i la casella de privacitat. Mostra els errors al costat de cada camp. Es pot netejar tot i veure el resum sense les contrasenyes. | És una pràctica local. No recollim ni enviem avisos reals. |
+| 2. Dades | El lector del professor carrega el CSV de 2025. Els enllaços dels exercicis 2.1 i 2.2 mostren el nombre de registres i el dia amb més registres. Si hi ha empat, es mostren tots els dies empatats. | Per al lliurament final falten els exercicis de districtes 2.3 i 2.4 i els estils de la part 2.5. |
+| 3. WordPress.com | Pendent. | Crear el lloc amb el compte del grup, triar el tema, publicar les pàgines inicials i el menú, comprovar l’accés públic i posar l’URL aquí. |
+| 4. Web manual | Tres pàgines en castellà amb navegació compartida: [mapa](lloc-manual/index.html), [dades](lloc-manual/datos.html) i [avís](lloc-manual/aviso.html). El mapa és una imatge preparada amb les coordenades del CSV i els límits dels deu districtes. | Ampliar la informació per districtes quan estiguin fets els exercicis corresponents. |
 
-## Estructura
+## Prova amb les dades de 2025
 
-```text
-UAB-PAI-Accidents/
-├── README.md
-├── index.html
-├── css/
-│   ├── style.css
-│   └── estudiants.css
-├── js/
-│   ├── script.js
-│   └── estudiants.js
-└── dades/
-    └── README.md
-```
+1. Descarrega el [CSV oficial de causes de conductor de 2025](https://opendata-ajuntament.barcelona.cat/data/dataset/29d1b774-a83e-4c1e-91f7-1b9ad042ea83/resource/796504f6-7602-41a7-82a9-d3bd47e68dee/download/2025_accidents_causa_conductor_gu_bcn.csv) d’Open Data BCN. Es conserva fora del repositori.
+2. Obre l’analitzador i carrega’l amb **Selecciona el CSV**. L’indicador ha de mostrar **2025**.
+3. **Exercici 01** dona **8.072 registres**. **Exercici 02** dona **dimecres, amb 1.377 registres**. Comptem les files que carrega la plantilla. Un mateix expedient pot constar en més d’una fila.
 
-- `index.html`: estructura semàntica, càrrega del CSV, menú i àrea de resultats.
-- `css/style.css`: estils base del projecte preparats pel professorat.
-- `js/script.js`: lectura, validació i transformació del CSV.
-- `css/estudiants.css`: espai per als estils que desenvolupi l'alumnat.
-- `js/estudiants.js`: funcions i connexions dels exercicis que ha de completar
-  l'alumnat.
-
-## Executar l'aplicació
-
-No hi ha backend, compilació ni dependències externes. Pots obrir `index.html`
-directament amb un navegador modern. Per evitar restriccions locals del
-navegador també pots servir la carpeta amb un servidor estàtic, per exemple amb
-l'opció **Live Server** de VS Code.
-
-1. Obre l'aplicació.
-2. Selecciona el CSV oficial de 2025.
-3. Comprova que es mostra l'any i l'estat de càrrega.
-4. Programa i prova cadascun dels quatre exercicis.
-
-El lloc és compatible amb una publicació estàtica a GitHub Pages.
-
-## Fitxers que ha de modificar l'alumnat
-
-Treballa principalment a:
-
-- `js/estudiants.js`
-- `css/estudiants.css`
-
-Consulta primer el contracte de dades creat a `obj`:
-
-```javascript
-{
-  diaSet: "",
-  mes: 0,
-  nomMes: "",
-  diaMes: 0,
-  hora: 0,
-  descAcc: "",
-  districte: "",
-  nDist: 0,
-  barri: ""
-}
-```
-
-L'enllaç entre cada element del menú i la seva funció també s'ha d'afegir com a
-part de l'aprenentatge amb JavaScript.
-
-## Tasques pendents
-
-1. **Nombre total d'accidents**: calcular el total de registres carregats i
-   mostrar-lo de manera comprensible.
-2. **Dia de la setmana amb més accidents**: comptabilitzar els registres per dia
-   de la setmana i presentar el màxim.
-3. **Accidents per districte**: calcular els totals i crear una llista HTML
-   dinàmica.
-4. **Accidents d'un districte seleccionat**: fer servir el formulari de
-   `creaFormulari()` i escoltar el canvi del selector.
-
-Aquest repositori no conté les solucions d'aquestes tasques.
-
-## Crear una còpia a GitHub
-
-Per treballar individualment:
-
-1. Al repositori publicat pel professorat, selecciona **Use this template** o
-   fes un **Fork**, segons les indicacions de l'aula.
-2. Crea un repositori nou al teu compte.
-3. Clona el repositori amb Git o obre'l directament a GitHub Codespaces.
-4. Fes canvis curts i freqüents, i registra'ls amb commits descriptius.
-5. Puja la feina amb `git push`.
-
-La publicació del professorat es pot marcar com a **Template repository** des
-de **Settings → General**.
-
-## Recomanacions de prova
-
-- Prova primer els exercicis amb una mostra petita del CSV i després amb el
-  fitxer complet.
-- Comprova els resultats amb una operació manual independent.
-- Prova el cas en què encara no hi ha dades carregades.
-- Introdueix un CSV amb capçaleres inexistents per verificar el missatge d'error.
-- Revisa el teclat, els missatges de la pàgina i el zoom del navegador.
-- Obre la consola de desenvolupament i corregeix tots els errors abans de
-  publicar.
-
-## Traçabilitat dels fitxers inicials
-
-La versió anterior del projecte es conserva a l'historial Git abans dels canvis
-del curs 2026-2027.
+El lector i la pàgina principal provenen del [repositori de Marc Esteve](https://github.com/MarcEsteve/projecte-final-pai). Les funcions dels exercicis són a [js/estudiants.js](js/estudiants.js). Per al mapa hem utilitzat les [dades d’accidents](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/accidents_causa_conductor_gu_bcn) i les [divisions administratives](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/20170706-districtes-barris) de l’Ajuntament de Barcelona.
