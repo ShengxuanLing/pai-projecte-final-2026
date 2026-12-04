@@ -7,7 +7,7 @@ Projecte final de Programació d’Aplicacions a Internet (MO88878), UAB, curs 2
 
 **GitHub:** [ShengxuanLing/pai-projecte-final-2026](https://github.com/ShengxuanLing/pai-projecte-final-2026)
 
-**WordPress.com:** pendent de crear el lloc i afegir-hi l’URL pública.
+**WordPress.com:** [seguretatvialbcn2025.wordpress.com](https://seguretatvialbcn2025.wordpress.com/)
 
 ## Com provar el projecte
 
@@ -19,7 +19,7 @@ Descarrega o clona el repositori i obre `lloc-manual/index.html` al navegador. D
 | --- | --- | --- |
 | 1. Formulari | A [Avisar de un cruce](lloc-manual/aviso.html) es poden indicar les dues vies i descriure el problema. El formulari valida el nom amb inicial majúscula, la franja d’edat, el codi postal, el correu, la contrasenya, la confirmació i la casella de privacitat. Mostra els errors al costat de cada camp. Es pot netejar tot i veure el resum sense les contrasenyes. | És una pràctica local. No recollim ni enviem avisos reals. |
 | 2. Dades | El lector del professor carrega el CSV de 2025. Els enllaços dels exercicis 2.1 i 2.2 mostren el nombre de registres i el dia amb més registres. Si hi ha empat, es mostren tots els dies empatats. | Per al lliurament final falten els exercicis de districtes 2.3 i 2.4 i els estils de la part 2.5. |
-| 3. WordPress.com | Pendent. | Crear el lloc amb el compte del grup, triar el tema, publicar les pàgines inicials i el menú, comprovar l’accés públic i posar l’URL aquí. |
+| 3. WordPress.com | Lloc públic a [seguretatvialbcn2025.wordpress.com](https://seguretatvialbcn2025.wordpress.com/), amb tema, pàgines inicials (Inicio, Datos de accidentes, Consejos, Contacto), menú i tres entrades. El formulari de Contacto recull avisos de punts perillosos. | Afegir més contingut i Articles a la entrega final. |
 | 4. Web manual | Tres pàgines en castellà amb navegació compartida: [mapa](lloc-manual/index.html), [dades](lloc-manual/datos.html) i [avís](lloc-manual/aviso.html). El mapa és una imatge preparada amb les coordenades del CSV i els límits dels deu districtes. | Ampliar la informació per districtes quan estiguin fets els exercicis corresponents. |
 
 ## Prova amb les dades de 2025
