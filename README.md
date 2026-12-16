@@ -1,31 +1,55 @@
-# Mapa de Seguridad Vial de Barcelona
+# Mapa de seguretat viària de Barcelona
 
-Projecte final de Programació d’Aplicacions a Internet (MO88878), UAB, curs 2026–2027.
+Projecte final de Programació d’Aplicacions a Internet (MO88878), Grau en Gestió de Ciutats Intel·ligents i Sostenibles, UAB · curs 2026–2027.
+
+## Integrants
 
 - Shengxuan Ling · NIU 1798439
 - Albert Navarro Bujardon · NIU 1796331
 
-**GitHub:** [ShengxuanLing/pai-projecte-final-2026](https://github.com/ShengxuanLing/pai-projecte-final-2026)
+## Enllaços
 
-**WordPress.com:** [seguretatvialbcn2025.wordpress.com](https://seguretatvialbcn2025.wordpress.com/)
+- **Repositori:** [ShengxuanLing/pai-projecte-final-2026](https://github.com/ShengxuanLing/pai-projecte-final-2026)
+- **Web WordPress.com:** [seguretatvialbcn2025.wordpress.com](https://seguretatvialbcn2025.wordpress.com/)
+- **Memòria final:** [documents/Memoria_Final_PAI_2026.pdf](documents/Memoria_Final_PAI_2026.pdf)
 
-## Com provar el projecte
+## Què inclou el projecte
 
-Descarrega o clona el repositori i obre `lloc-manual/index.html` al navegador. Des del menú pots passar del mapa a les dades o al formulari. També pots obrir directament `index.html` (l’analitzador de classe). Totes dues entrades funcionen en local sense instal·lar res.
+| Part | Implementació |
+| --- | --- |
+| 1. Formulari | Formulari de pràctica amb validació progressiva i en enviar, noms i cognoms, sis franges d’edat, codi postal, correu, contrasenya i confirmació amb controls per mostrar o ocultar, consentiment, restabliment i resum sense contrasenyes. Les dades no s’envien a cap servidor. |
+| 2. Anàlisi de dades | Exercicis 2.1–2.4 calculats a partir del CSV seleccionat: total de files, dia amb més registres, llista dinàmica per districte amb el codi −1 i recompte del districte triat. Els resultats tenen estils propis. |
+| 3. WordPress.com | Lloc públic amb quatre pàgines, navegació, dues categories i tres entrades amb text i imatges. |
+| 4. Web manual | Tres pàgines locals de mapa, dades i formulari; navegació compartida, maquetació responsive, mapa amb text alternatiu i validació interactiva del formulari. |
 
-## Lliurament 2
+## Fitxers de cada part
 
-| Part | Què funciona | Què queda pendent |
-| --- | --- | --- |
-| 1. Formulari | A [Avisar de un cruce](lloc-manual/aviso.html) es poden indicar les dues vies i descriure el problema. El formulari valida el nom amb inicial majúscula, la franja d’edat, el codi postal, el correu, la contrasenya, la confirmació i la casella de privacitat. Mostra els errors al costat de cada camp. Es pot netejar tot i veure el resum sense les contrasenyes. | És una pràctica local. No recollim ni enviem avisos reals. |
-| 2. Dades | El lector del professor carrega el CSV de 2025. Els enllaços dels exercicis 2.1 i 2.2 mostren el nombre de registres i el dia amb més registres. Si hi ha empat, es mostren tots els dies empatats. | Per al lliurament final falten els exercicis de districtes 2.3 i 2.4 i els estils de la part 2.5. |
-| 3. WordPress.com | Lloc públic a [seguretatvialbcn2025.wordpress.com](https://seguretatvialbcn2025.wordpress.com/), amb tema, pàgines inicials (Inicio, Datos de accidentes, Consejos, Contacto), menú i tres entrades. El formulari de Contacto recull avisos de punts perillosos. | Afegir més contingut i Articles a la entrega final. |
-| 4. Web manual | Tres pàgines en castellà amb navegació compartida: [mapa](lloc-manual/index.html), [dades](lloc-manual/datos.html) i [avís](lloc-manual/aviso.html). El mapa és una imatge preparada amb les coordenades del CSV i els límits dels deu districtes. | Ampliar la informació per districtes quan estiguin fets els exercicis corresponents. |
+| Part | Fitxers principals |
+| --- | --- |
+| 1. Formulari | `lloc-manual/html/aviso.html`, `lloc-manual/js/aviso.js` i `lloc-manual/css/estilo.css`. El formulari de pràctica es reutilitza a la web manual. |
+| 2. Anàlisi de dades | `index.html`, `js/script.js`, `css/style.css`, `js/estudiants.js` i `css/estudiants.css`. Els tres primers són els fitxers base de l'exercici. |
+| 3. WordPress.com | [seguretatvialbcn2025.wordpress.com](https://seguretatvialbcn2025.wordpress.com/). |
+| 4. Web manual | `lloc-manual/html/`, `lloc-manual/css/`, `lloc-manual/js/` i `lloc-manual/img/`. |
 
-## Prova amb les dades de 2025
+## Com provar-lo
 
-1. Descarrega el [CSV oficial de causes de conductor de 2025](https://opendata-ajuntament.barcelona.cat/data/dataset/29d1b774-a83e-4c1e-91f7-1b9ad042ea83/resource/796504f6-7602-41a7-82a9-d3bd47e68dee/download/2025_accidents_causa_conductor_gu_bcn.csv) d’Open Data BCN. Es conserva fora del repositori.
-2. Obre l’analitzador i carrega’l amb **Selecciona el CSV**. L’indicador ha de mostrar **2025**.
-3. **Exercici 01** dona **8.072 registres**. **Exercici 02** dona **dimecres, amb 1.377 registres**. Comptem les files que carrega la plantilla. Un mateix expedient pot constar en més d’una fila.
+No cal instal·lar paquets ni compilar el projecte.
 
-El lector i la pàgina principal provenen del [repositori de Marc Esteve](https://github.com/MarcEsteve/projecte-final-pai). Les funcions dels exercicis són a [js/estudiants.js](js/estudiants.js). Per al mapa hem utilitzat les [dades d’accidents](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/accidents_causa_conductor_gu_bcn) i les [divisions administratives](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/20170706-districtes-barris) de l’Ajuntament de Barcelona.
+1. Obre **lloc-manual/html/index.html** per veure el mapa. El menú permet anar a les dades i al formulari. Els fitxers HTML, CSS, JavaScript i les imatges són a les carpetes **html/**, **css/**, **js/** i **img/** dins de **lloc-manual/**.
+2. Descarrega el [CSV oficial de causes de conductor de 2025](https://opendata-ajuntament.barcelona.cat/data/dataset/29d1b774-a83e-4c1e-91f7-1b9ad042ea83/resource/796504f6-7602-41a7-82a9-d3bd47e68dee/download/2025_accidents_causa_conductor_gu_bcn.csv). No s’inclou al repositori.
+3. Obre el **index.html** de l’arrel, prem **Selecciona el CSV** i tria el fitxer. Després activa els exercicis 01–04. El CSV es processa al navegador.
+
+## Resultats de referència del CSV 2025
+
+El fitxer té **8.072 files** i **7.741 números d’expedient diferents**. Un mateix expedient pot aparèixer en més d’una fila, per això els exercicis compten registres del fitxer i no accidents únics. El dimecres és el dia amb més files (**1.377**). El resum de WordPress compta expedients únics: per això hi apareixen **1.319** expedients del dimecres, en lloc de 1.377 files. La comparació de risc entre dies o districtes requeriria també dades d’exposició, com ara els volums de desplaçaments.
+
+## Fonts i atribucions
+
+- La interfície i el lector CSV de la part 2 parteixen del repositori de pràctiques del professorat: [MarcEsteve/projecte-final-pai](https://github.com/MarcEsteve/projecte-final-pai), especialment **part2/index.html**, **part2/js/script.js** i els fitxers d’estil. Aquests fitxers base es conserven; les respostes de l’equip són a **js/estudiants.js** i **css/estudiants.css**. El repositori públic actual del professorat descriu una carpeta **solucio-professorat/** al README, però aquesta ruta retorna 404; per això no s’hi atribueix ni se n’ha copiat cap solució.
+- Les dades dels accidents provenen d’[Open Data BCN — Accidents segons causa conductor](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/accidents_causa_conductor_gu_bcn). Els límits administratius del mapa provenen de [Districtes i barris](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/20170706-districtes-barris).
+- S’ha utilitzat Cindy amb Codex com a suport d’IA per revisar els requisits, implementar i comprovar parts del JavaScript i preparar la documentació. L’equip ha de revisar i poder explicar el codi lliurat.
+- Algunes imatges editorials publicades a WordPress indiquen «Made with Google AI» a les metadades; les dades i el mapa d’aquest repositori provenen de les fonts obertes citades.
+
+## Lliurament i defensa
+
+La memòria final en PDF, el repositori i l’URL de WordPress són els materials indicats a l’enunciat. La secció de lliurament final de la pàgina 5 fixa el termini administratiu en **18 de desembre de 2026 a les 23.59 h**; la mateixa pàgina recomana tenir preparada abans, el 16 de desembre a les 23.59 h, la versió que es defensarà. Tots dos integrants han d’assistir a la defensa presencial.

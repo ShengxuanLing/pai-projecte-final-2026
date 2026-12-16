@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Datos de accidentes de 2025 · Seguridad vial BCN</title>
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="../css/estilo.css">
 </head>
 <body>
   <header>
@@ -25,12 +25,19 @@
       <ol class="pasos">
         <li><a href="https://opendata-ajuntament.barcelona.cat/data/dataset/29d1b774-a83e-4c1e-91f7-1b9ad042ea83/resource/796504f6-7602-41a7-82a9-d3bd47e68dee/download/2025_accidents_causa_conductor_gu_bcn.csv">Descarga el CSV de 2025 de Open Data BCN</a>.</li>
         <li>Abre el analizador y pulsa «Selecciona el CSV» para elegir el fichero descargado.</li>
-        <li>Usa «Exercici 01» para contar los registros o «Exercici 02» para ver qué día de la semana aparece más veces.</li>
+        <li>Usa «Exercici 01» para contar los registros, «Exercici 02» para ver qué día aparece más veces o los ejercicios 03 y 04 para consultar los distritos.</li>
       </ol>
-      <a class="boton" href="../index.html">Abrir el analizador de la clase</a>
+      <a class="boton" href="../../index.html">Abrir el analizador de la clase</a>
       <h2>Qué cuenta una fila</h2>
       <p>En el fichero de 2025 hay 8.072 registros y 7.741 números de expediente distintos. Un expediente puede salir más de una vez. Los ejercicios cuentan filas, así que el total puede ser mayor que el número de accidentes distintos.</p>
       <p>El miércoles aparece en 1.377 filas. Para comparar el riesgo de viajar un miércoles o un domingo también harían falta datos sobre el número de desplazamientos de cada día.</p>
+      <h2>Comparar los distritos</h2>
+      <p>Los ejercicios 03 y 04 cuentan las filas del CSV por distrito. Los códigos del 1 al 10 identifican los diez distritos y el código −1 reúne los registros sin distrito identificado. El total se calcula al cargar el fichero, así que corresponde a las filas disponibles y no a una cifra escrita manualmente.</p>
+      <ol class="pasos">
+        <li>En el analizador, carga el CSV oficial de 2025.</li>
+        <li>Abre «Exercici 03» para ver el recuento de todos los distritos, incluido «desconocido».</li>
+        <li>Abre «Exercici 04» y cambia la selección para consultar el total de un distrito concreto.</li>
+      </ol>
       <p class="fuente"><a href="https://opendata-ajuntament.barcelona.cat/data/es/dataset/accidents_causa_conductor_gu_bcn">Ficha del conjunto de datos y recursos de otros años</a></p>
     </div>
   </main>

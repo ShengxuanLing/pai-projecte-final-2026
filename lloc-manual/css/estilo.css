@@ -50,8 +50,18 @@ legend { padding-right: .8rem; font-size: 1.3rem; font-weight: bold; }
   width: 100%; max-width: 34rem; margin-top: .3rem; padding: .6rem;
   font: inherit; color: inherit; background: white; border: 1px solid #87978b; border-radius: .2rem;
 }
+.campo-password {
+  display: flex; align-items: center; gap: .55rem;
+  width: min(100%, 34rem); margin-top: .3rem;
+}
+.campo-password input {
+  flex: 1; min-width: 0; width: 100%; max-width: none; margin-top: 0;
+}
+.boton-password { flex: 0 0 auto; min-width: 5.5rem; white-space: nowrap; }
 textarea { resize: vertical; }
 .consentimiento { margin: 1rem 0; }
+.consentimiento label { display: flex; align-items: flex-start; gap: .5rem; font-weight: 400; }
+.consentimiento input[type="checkbox"] { flex: 0 0 auto; width: auto; margin: .3rem 0 0; }
 .error { color: #972e23; }
 [aria-invalid="true"] { border-color: #972e23 !important; }
 #resumen:not(:empty) { margin-top: 2rem; border-top: 2px solid #205843; overflow-wrap: anywhere; }

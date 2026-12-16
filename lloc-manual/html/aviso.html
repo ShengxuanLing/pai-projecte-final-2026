@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Avisar de un cruce · Seguridad vial BCN</title>
+  <link rel="stylesheet" href="../css/estilo.css">
+  <script src="../js/aviso.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="cabecera">
+      <a class="marca" href="index.html">Seguridad vial BCN</a>
+      <nav aria-label="Navegación principal">
+        <a href="index.html">Mapa</a>
+        <a href="datos.html">Datos de 2025</a>
+        <a href="aviso.html" aria-current="page">Avisar de un cruce</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="lectura">
+      <h1>Avisar de un cruce</h1>
+      <p>Describe un cruce donde te cueste ver el tráfico o cruzar con seguridad. Este formulario sirve para practicar validaciones: usa datos ficticios; el aviso no se envía al Ayuntamiento y el resumen solo aparece en este navegador.</p>
+      <form id="aviso" novalidate>
+        <fieldset><legend>El cruce</legend>
+        <div class="campo">
+          <label for="cruce">Calles del cruce</label>
+          <input type="text" name="cruce" placeholder="Por ejemplo, Aragó con Balmes" id="cruce" required aria-describedby="cruce-error">
+          <small class="error" id="cruce-error"></small>
+        </div>
+        <div class="campo">
+          <label for="detalle">¿Qué ocurre en ese cruce?</label>
+          <textarea id="detalle" name="detalle" required aria-describedby="detalle-error" rows="3"></textarea>
+          <small class="error" id="detalle-error"></small>
+        </div>
+        </fieldset>
+        <fieldset><legend>Datos de prueba</legend>
+        <div class="campo">
+          <label for="nombre">Nombre y apellidos</label>
+          <small id="nombre-ayuda">Escribe al menos el nombre y un apellido; pondremos la primera letra de cada palabra en mayúscula al validar.</small>
+          <input type="text" name="nombre" autocomplete="name" placeholder="Ana García López" id="nombre" required aria-describedby="nombre-ayuda nombre-error">
+          <small class="error" id="nombre-error"></small>
+        </div>
+        <div class="campo">
+          <label for="edad">Franja de edad</label>
+          <select id="edad" name="edad" required aria-describedby="edad-error">
+            <option value="">Elige una franja</option>
+            <option value="0-17">0 a 17</option>
+            <option value="18-25">18 a 25</option>
+            <option value="26-40">26 a 40</option>
+            <option value="41-55">41 a 55</option>
+            <option value="56-65">56 a 65</option>
+            <option value="66+">Más de 65</option>
+          </select>
+          <small class="error" id="edad-error"></small>
+        </div>
+        <div class="campo">
+          <label for="postal">Código postal</label>
+          <small id="postal-ayuda">Escribe cinco cifras.</small>
+          <input type="text" name="postal" inputmode="numeric" autocomplete="postal-code" id="postal" required aria-describedby="postal-ayuda postal-error">
+          <small class="error" id="postal-error"></small>
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input type="email" name="correo" autocomplete="email" id="correo" required aria-describedby="correo-error">
+          <small class="error" id="correo-error"></small>
+        </div>
+        <div class="campo">
+          <label for="clave">Contraseña de prueba</label>
+          <small id="clave-ayuda">Mínimo ocho caracteres, con mayúscula, minúscula, dos cifras y uno de estos símbolos: ! @ # $ % &amp; ?</small>
+          <div class="campo-password">
+            <input type="password" name="clave" autocomplete="new-password" id="clave" required aria-describedby="clave-ayuda clave-error">
+            <button class="boton-password" type="button" data-password-toggle="clave" aria-controls="clave" aria-pressed="false">Mostrar</button>
+          </div>
+          <small class="error" id="clave-error"></small>
+        </div>
+        <div class="campo">
+          <label for="repite">Repite la contraseña</label>
+          <div class="campo-password">
+            <input type="password" name="repite" autocomplete="new-password" id="repite" required aria-describedby="repite-error">
+            <button class="boton-password" type="button" data-password-toggle="repite" aria-controls="repite" aria-pressed="false">Mostrar</button>
+          </div>
+          <small class="error" id="repite-error"></small>
+        </div>
+        </fieldset>
+        <div class="campo consentimiento">
+          <label><input id="privacidad" name="privacidad" type="checkbox" required aria-describedby="privacidad-error"> Acepto que los datos se usen para mostrar el resumen en esta página.</label>
+          <small class="error" id="privacidad-error"></small>
+        </div>
+        <div class="acciones">
+          <button type="submit">Ver resumen del aviso</button>
+          <button type="reset">Limpiar</button>
+        </div>
+      </form>
+      <noscript>Activa JavaScript para comprobar los campos y ver el resumen.</noscript>
+      <div id="resumen" role="status" aria-live="polite"></div>
+    </div>
+  </main>
+  <footer>Shengxuan Ling y Albert Navarro Bujardon · PAI · UAB</footer>
+</body>
+</html>

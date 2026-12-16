@@ -1,4 +1,65 @@
-/*
-  Afegeix aquí els estils que necessitis per presentar els resultats dels
-  exercicis. Els estils generals de la interfície es mantenen a style.css.
-*/
+/* Els estils generals de la interfície es mantenen a style.css. */
+
+.resum-resultat {
+  max-width: 620px;
+  margin-bottom: 1rem;
+  color: var(--color-text-secundari);
+}
+
+.llista-districtes {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.llista-districtes li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-vora);
+  border-radius: 0.65rem;
+  background: var(--color-superficie);
+}
+
+.nom-districte {
+  font-weight: 700;
+}
+
+.total-districte {
+  color: var(--color-primari-fosc);
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  text-align: right;
+}
+
+#resultats form[name="formulari"] {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.resultat-seleccio {
+  width: min(100%, 620px);
+  margin: 1rem 0 0;
+  padding: 1rem;
+  border-left: 4px solid var(--color-primari);
+  border-radius: 0.35rem;
+  color: var(--color-primari-fosc);
+  background: #edf7f7;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  .llista-districtes li {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .total-districte {
+    text-align: left;
+  }
+}

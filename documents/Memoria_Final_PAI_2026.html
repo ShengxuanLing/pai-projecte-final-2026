@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memòria final · Mapa de seguretat viària de Barcelona</title>
+  <style>
+    @page { size: A4; }
+    :root {
+      color: #21332c;
+      background: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10pt;
+      line-height: 1.45;
+      --verd: #205843;
+      --verd-fosc: #173d30;
+      --verd-suau: #edf3ed;
+      --terra: #ac3b27;
+      --tinta-suau: #56635b;
+      --vora: #d8e0d9;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    .page { position: relative; min-height: 10.48in; padding-bottom: .42in; break-after: page; page-break-after: always; }
+    .page:last-child { break-after: auto; page-break-after: auto; }
+    .topline, .footline { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .topline { padding-bottom: .12in; border-bottom: 1px solid var(--vora); color: var(--tinta-suau); font-size: 8pt; letter-spacing: .07em; text-transform: uppercase; }
+    .topline strong { color: var(--verd); }
+    .footline { position: absolute; right: 0; bottom: 0; left: 0; padding-top: .1in; border-top: 1px solid var(--vora); color: var(--tinta-suau); font-size: 8pt; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { color: var(--verd-fosc); }
+    h1 { margin-bottom: .12in; font-size: 27pt; line-height: 1.07; letter-spacing: -.03em; }
+    h2 { margin: .24in 0 .08in; font-size: 15pt; line-height: 1.18; }
+    h3 { margin-bottom: .04in; font-size: 10.5pt; }
+    p { margin-bottom: .09in; }
+    a { color: var(--verd); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+    .eyebrow { margin-bottom: .08in; color: var(--terra); font-size: 8pt; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .lead { max-width: 6.2in; color: #394c41; font-size: 11pt; }
+    .muted { color: var(--tinta-suau); }
+    .cover { display: flex; min-height: 10.55in; flex-direction: column; justify-content: space-between; }
+    .cover .topline { border-bottom-color: #bdcdbf; }
+    .cover-main { display: grid; grid-template-columns: 1.12fr .88fr; gap: .28in; align-items: center; padding: .28in 0; }
+    .cover-copy h1 { max-width: 4.15in; margin-bottom: .2in; font-size: 31pt; }
+    .cover-copy .lead { max-width: 3.85in; font-size: 12pt; }
+    .cover-rule { width: .68in; height: 4px; margin: .22in 0; border-radius: 3px; background: var(--terra); }
+    .team { margin-top: .38in; padding: .17in .2in; border: 1px solid var(--vora); border-radius: 10px; background: #fbfcfa; }
+    .team h2 { margin: 0 0 .08in; font-size: 10pt; }
+    .team p { margin: 0; font-size: 9.5pt; }
+    .map-figure { margin: 0; padding: .14in; border: 1px solid var(--vora); border-radius: 13px; background: #f5f6f0; }
+    .map-figure img { display: block; width: 100%; max-height: 4.8in; object-fit: contain; }
+    .map-figure figcaption { padding: .08in .02in 0; color: var(--tinta-suau); font-size: 8.3pt; }
+    .cover-note { display: flex; justify-content: space-between; gap: .2in; margin-top: .1in; padding: .12in .16in; border-left: 3px solid var(--verd); background: var(--verd-suau); color: #35483c; font-size: 9pt; }
+    .section-title { margin: .22in 0 .08in; }
+    .section-title h1 { font-size: 24pt; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .1in; margin: .16in 0 .18in; }
+    .stat { min-height: .78in; padding: .11in .13in; border: 1px solid var(--vora); border-radius: 8px; background: #fbfcfa; }
+    .stat strong { display: block; color: var(--verd); font-size: 17pt; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat span { display: block; margin-top: .04in; color: var(--tinta-suau); font-size: 8pt; }
+    table { width: 100%; border-collapse: collapse; margin: .08in 0 .14in; font-size: 8.7pt; }
+    th, td { padding: .085in .1in; border-bottom: 1px solid var(--vora); vertical-align: top; text-align: left; }
+    th { color: var(--verd-fosc); background: var(--verd-suau); font-size: 8pt; letter-spacing: .035em; text-transform: uppercase; }
+    td:first-child { width: 1.35in; font-weight: 700; color: var(--verd-fosc); }
+    .note { padding: .12in .15in; border-left: 3px solid var(--terra); background: #faf3f0; color: #4e443f; font-size: 8.8pt; }
+    .two-cards { display: grid; grid-template-columns: 1fr 1fr; gap: .13in; margin: .12in 0 .15in; }
+    .card { padding: .14in .16in; border: 1px solid var(--vora); border-radius: 9px; background: #fbfcfa; }
+    .card h3 { margin-bottom: .06in; }
+    .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+    ul.compact { margin: .04in 0 0; padding-left: .18in; }
+    ul.compact li { margin-bottom: .035in; }
+    .compare th:first-child { width: 1.08in; }
+    .compare th, .compare td { padding: .065in .09in; }
+    .compare td:first-child { width: 1.08in; }
+    .small { font-size: 8.3pt; }
+    .links { display: grid; grid-template-columns: 1fr 1fr; gap: .08in .16in; margin-top: .06in; }
+    .link-card { padding: .1in .12in; border: 1px solid var(--vora); border-radius: 7px; font-size: 8.3pt; }
+    .source-list { margin: .04in 0 .1in; padding-left: .18in; font-size: 8.4pt; }
+    .source-list li { margin-bottom: .035in; }
+    .subsection { break-inside: avoid; page-break-inside: avoid; }
+    .final-page h2 { margin: .16in 0 .05in; }
+    .final-page table th, .final-page table td { padding: .05in .08in; }
+    .final-page .section-title { margin-bottom: .06in; }
+    @media print {
+      a { color: #205843; }
+      .page { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="topline"><strong>PAI · Projecte final</strong><span>Curs 2026–2027</span></div>
+    <div>
+      <div class="cover-main">
+        <div class="cover-copy">
+          <p class="eyebrow">Memòria final</p>
+          <h1>Mapa de seguretat viària de Barcelona</h1>
+          <p class="lead">Accidents de trànsit de 2025: dades obertes, lectura urbana i dues maneres de publicar informació útil.</p>
+          <div class="cover-rule"></div>
+          <p class="muted">Projecte de Programació d’Aplicacions a Internet per entendre com es poden combinar un formulari validat, l’anàlisi de dades i la comunicació digital sobre mobilitat segura.</p>
+          <div class="team">
+            <h2>Integrants</h2>
+            <p><strong>Shengxuan Ling</strong> · NIU 1798439<br><strong>Albert Navarro Bujardon</strong> · NIU 1796331</p>
+          </div>
+        </div>
+        <figure class="map-figure">
+          <img src="../lloc-manual/img/mapa-2025.png" alt="Mapa de Barcelona amb els límits dels districtes i els punts dels registres d’accidents de 2025.">
+          <figcaption>Mapa elaborat amb registres d’accidents i límits de districte d’Open Data BCN.</figcaption>
+        </figure>
+      </div>
+      <div class="cover-note"><span><strong>Àmbit:</strong> mobilitat i seguretat viària en una ciutat intel·ligent.</span><span><strong>Data:</strong> 16 de desembre de 2026</span></div>
+    </div>
+    <div class="footline"><span>Universitat Autònoma de Barcelona · Grau en Gestió de Ciutats Intel·ligents i Sostenibles</span><span>1</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><strong>01 · Objectiu i funcionalitats</strong><span>Parts 1 i 2</span></div>
+    <div class="section-title">
+      <p class="eyebrow">De l’entrada de dades a l’anàlisi</p>
+      <h1>Una lectura responsable dels registres</h1>
+      <p class="lead">L’objectiu és presentar informació de seguretat viària de Barcelona amb eines web bàsiques, de manera que l’usuari pugui consultar els registres de 2025 i entendre què es compta.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>4</strong><span>parts desenvolupades</span></div>
+      <div class="stat"><strong>8.072</strong><span>files al CSV de referència</span></div>
+      <div class="stat"><strong>7.741</strong><span>números d’expedient diferents</span></div>
+      <div class="stat"><strong>1.377</strong><span>files corresponents a dimecres</span></div>
+    </div>
+    <div class="subsection">
+      <h2>Part 1 · Formulari i validacions</h2>
+      <p>El formulari de pràctica s’integra a la pàgina «Avisar de un cruce». Valida els camps en editar-los i en enviar-los, mostra errors al costat de cada camp i porta el focus al primer camp incorrecte. Les comprovacions es fan sense expressions regulars.</p>
+      <table>
+        <thead><tr><th>Camp</th><th>Comportament implementat</th></tr></thead>
+        <tbody>
+          <tr><td>Identitat i edat</td><td>Nom i cognoms amb inicial de cada paraula en majúscula; selector amb sis franges entre 0–17 i més de 65 anys.</td></tr>
+          <tr><td>Contacte</td><td>Codi postal de cinc xifres; correu amb una sola «@» i un punt posterior.</td></tr>
+          <tr><td>Privacitat</td><td>Contrasenya de vuit caràcters com a mínim, una majúscula, una minúscula, dues xifres i un símbol admès; confirmació coincident; controls per mostrar o ocultar i consentiment obligatori.</td></tr>
+          <tr><td>Enviar i esborrar</td><td>El resum mostra només les dades necessàries i exclou les dues contrasenyes. «Limpiar» restableix els camps, els missatges i la visibilitat de les contrasenyes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="subsection">
+      <h2>Part 2 · Anàlisi de dades obertes</h2>
+      <p>El CSV oficial de causes atribuïdes al conductor es carrega al navegador. Els exercicis calculen els resultats a partir de l’array global <code>obj</code> i els mostren a la zona de resultats.</p>
+      <table>
+        <thead><tr><th>Apartat</th><th>Resultat dinàmic</th></tr></thead>
+        <tbody>
+          <tr><td>2.1–2.2</td><td>Nombre total de files i dia de la setmana amb el recompte més alt, incloent-hi possibles empats.</td></tr>
+          <tr><td>2.3–2.4</td><td>Llista de recomptes per districte —inclòs el codi −1 per als registres sense districte identificat— i total del districte seleccionat mitjançant un esdeveniment <code>change</code>.</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Abast de les xifres.</strong> El CSV de referència conté 8.072 files i 7.741 números d’expedient diferents; un expedient pot aparèixer en més d’una fila. Per això l’exercici compta files i el dimecres suma 1.377 registres. Aquest volum, per si sol, no mesura el risc: per comparar dies o districtes caldrien dades d’exposició als desplaçaments.</p>
+    </div>
+    <div class="footline"><span>Mapa de seguretat viària de Barcelona · Memòria final PAI</span><span>2</span></div>
+  </section>
+
+  <section class="page">
+    <div class="topline"><strong>02 · Publicació i desenvolupament</strong><span>Parts 3 i 4</span></div>
+    <div class="section-title">
+      <p class="eyebrow">Una temàtica, dues plataformes</p>
+      <h1>Web amb CMS i web manual</h1>
+      <p class="lead">Les dues versions expliquen els accidents de 2025 i promouen una mobilitat més segura. La comparació mostra dues maneres diferents de crear, organitzar i mantenir els continguts.</p>
+    </div>
+    <div class="two-cards">
+      <article class="card">
+        <h3>Part 3 · WordPress.com</h3>
+        <p>Web pública amb quatre pàgines —Inici, Dades d’accidents, Consells i Contacte—, navegació principal, dues categories i tres entrades amb text i imatges. La portada resumeix els resultats de 2025 i enllaça amb les entrades temàtiques.</p>
+      </article>
+      <article class="card">
+        <h3>Part 4 · HTML, CSS i JavaScript</h3>
+        <p>Tres pàgines locals: mapa, dades i formulari, amb recomanacions de seguretat viària. Comparteixen capçalera i navegació, inclouen un mapa amb text alternatiu i s’adapten a pantalles petites. El formulari valida les dades i mostra un resum local sense enviar-lo a un servidor.</p>
+      </article>
+    </div>
+    <h2>Comparació argumentada</h2>
+    <table class="compare">
+      <thead><tr><th>Aspecte</th><th>WordPress.com</th><th>Web manual</th></tr></thead>
+      <tbody>
+        <tr><td>Estructura</td><td>Pàgines i entrades organitzades dins del CMS.</td><td>Documents HTML independents, un per a cada secció principal.</td></tr>
+        <tr><td>Edició</td><td>El contingut s’edita amb la interfície del gestor, sense tocar cada fitxer.</td><td>Els canvis es fan directament al codi i als recursos del repositori.</td></tr>
+        <tr><td>Navegació</td><td>Menú del lloc amb enllaços a pàgines i contingut publicat.</td><td>Enllaços explícits i compartits a la capçalera de les tres pàgines.</td></tr>
+        <tr><td>Disseny</td><td>La personalització parteix del tema i de les opcions del CMS.</td><td>El CSS propi defineix la maquetació, el contrast i els ajustos responsive.</td></tr>
+        <tr><td>Interacció</td><td>Publicació i consulta de pàgines i articles; el flux d’edició està integrat al CMS.</td><td>El JavaScript valida el formulari, gestiona errors i prepara un resum al navegador.</td></tr>
+        <tr><td>Manteniment</td><td>És més còmode actualitzar text i entrades; la personalització depèn del tema i del pla.</td><td>És fàcil inspeccionar i versionar el codi, però cada canvi exigeix editar i comprovar els fitxers.</td></tr>
+      </tbody>
+    </table>
+    <p class="note"><strong>Aprenentatge de la comparació.</strong> WordPress simplifica la publicació recurrent de contingut. La versió manual dona més control sobre l’estructura i deixa visible com funcionen els enllaços i la validació; a canvi, cal mantenir explícitament els fitxers i revisar-ne les rutes.</p>
+    <p class="small">Una dificultat real va ser comparar els recomptes amb la mateixa unitat: WordPress resumeix expedients únics (7.741), mentre que els exercicis de la part 2 compten files del CSV (8.072). Per això el dimecres hi figura com 1.319 expedients únics a WordPress i 1.377 registres a l’analitzador.</p>
+    <div class="footline"><span>Mapa de seguretat viària de Barcelona · Memòria final PAI</span><span>3</span></div>
+  </section>
+
+  <section class="page final-page">
+    <div class="topline"><strong>03 · Decisions tècniques i continuïtat</strong><span>Aprenentatges i fonts</span></div>
+    <div class="section-title">
+      <p class="eyebrow">Codi comprensible i abast explícit</p>
+      <h1>Problemes resolts i passos següents</h1>
+    </div>
+    <div class="subsection">
+      <h2>Problemes i solucions</h2>
+      <table>
+        <thead><tr><th>Repte</th><th>Decisió aplicada</th></tr></thead>
+        <tbody>
+          <tr><td>Lectura del CSV</td><td>El lector de base normalitza capçaleres i admet les alternatives definides; processa camps entre cometes, comes internes, cometes escapades, salts de línia i marca BOM, i rebutja cometes sense tancar.</td></tr>
+          <tr><td>Districte desconegut</td><td>Els recomptes s’agrupen pel codi numèric i mantenen −1 com a categoria pròpia, en lloc d’eliminar registres sense districte.</td></tr>
+          <tr><td>Privacitat del formulari</td><td>La validació es fa al navegador, el resum no inclou contrasenyes i l’avís deixa clar que no s’envia cap notificació real.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="subsection">
+      <h2>Funcions JavaScript rellevants</h2>
+      <table>
+        <thead><tr><th>Funció</th><th>Responsabilitat</th></tr></thead>
+        <tbody>
+          <tr><td><code>errorCampo()</code> / <code>revisar()</code> / <code>validaNombre()</code> / <code>normalizaNombre()</code></td><td>Validen cada entrada, mostren errors contextuals i normalitzen el nom sense expressions regulars.</td></tr>
+          <tr><td><code>parseCSV()</code> / <code>generaObj()</code></td><td>El codi base llegeix el CSV, identifica les columnes i prepara els registres vàlids a <code>obj</code>.</td></tr>
+          <tr><td><code>exercici01()</code>–<code>exercici04()</code></td><td>Calculen els totals, creen la llista de districtes i connecten el selector amb el recompte actualitzat.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="two-cards">
+      <article class="card">
+        <h3>Millores futures</h3>
+        <ul class="compact small">
+          <li>Afegir filtres temporals i gràfics calculats a partir del CSV seleccionat.</li>
+          <li>Incorporar dades d’exposició i ampliar proves d’accessibilitat i teclat.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Fonts, reutilització i IA</h3>
+        <p class="small">Dades i mapa: Open Data BCN. La part 2 reutilitza els fitxers docents <code>index.html</code>, <code>js/script.js</code> i <code>css/style.css</code>; les solucions pròpies són als fitxers d’estudiants. Cindy amb Codex s’ha emprat com a suport per revisar requisits, implementar i comprovar codi i preparar la memòria. Algunes imatges editorials de WordPress indiquen «Made with Google AI» a les metadades. L’equip ha d’entendre i explicar les decisions a la defensa.</p>
+      </article>
+    </div>
+    <div class="subsection">
+      <h2>Enllaços del lliurament</h2>
+      <div class="links">
+        <div class="link-card"><strong>Repositori de l’equip</strong><br><a href="https://github.com/ShengxuanLing/pai-projecte-final-2026">github.com/ShengxuanLing/pai-projecte-final-2026</a></div>
+        <div class="link-card"><strong>Web WordPress.com</strong><br><a href="https://seguretatvialbcn2025.wordpress.com/">seguretatvialbcn2025.wordpress.com</a></div>
+        <div class="link-card"><strong>CSV d’accidents 2025</strong><br><a href="https://opendata-ajuntament.barcelona.cat/data/ca/dataset/accidents_causa_conductor_gu_bcn">Open Data BCN · causes de conductor</a></div>
+        <div class="link-card"><strong>Material docent de partida</strong><br><a href="https://github.com/MarcEsteve/projecte-final-pai">github.com/MarcEsteve/projecte-final-pai</a></div>
+      </div>
+      <p class="small muted" style="margin-top:.12in">Termini administratiu segons l’apartat de lliurament final de l’enunciat: 18 de desembre de 2026 a les 23.59 h. La versió per a la defensa presencial es recomana tenir-la preparada el 16 de desembre a les 23.59 h.</p>
+    </div>
+    <div class="footline"><span>Mapa de seguretat viària de Barcelona · Memòria final PAI</span><span>4</span></div>
+  </section>
+</body>
+</html>
